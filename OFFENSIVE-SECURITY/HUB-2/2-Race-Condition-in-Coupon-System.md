@@ -222,6 +222,12 @@ In this scenario, the business rule specifies that each coupon can only be redee
 
 ![007](./Screenshots-Race-Condition/7.png)
 
+### Step 7: Observation
+The successful execution of the race condition attack resulted in an alteration in the total number of possible coupon redemptions. Multiple concurrent requests were processed within the application's timing window, allowing the same coupon to be redeemed beyond its intended one-time usage restriction. This indicates that the application failed to properly synchronise concurrent redemption operations, resulting in a breakdown of its business logic controls.
+
+### Step 8: Conclusion
+The increase in the total redemption count demonstrates the successful exploitation of the race condition vulnerability. The application was unable to consistently enforce its one-redemption-per-user policy when processing simultaneous requests. This confirms the importance of implementing atomic transactions, database-level constraints, and appropriate concurrency controls to prevent duplicate transactions and maintain application data integrity.
+
 ## 10. Findings and Analysis
 
 The challenge description identifies a potential race condition caused by non-atomic coupon validation and redemption operations.
