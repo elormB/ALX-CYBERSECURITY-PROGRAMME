@@ -46,9 +46,8 @@ To begin the practical, the lab was confirmed to be active and accessible:
 1. The training-shell terminal was launched and Hub 2 was started.
 2. The running command was executed to validate that the environment was live: running # expected output: `hub-2 running`.
 3. The browser was opened and the interface was accessed via http://localhost
-4. Navigation proceeded to the web security challenge section.
+4. Navigation proceeded to the web security challenge section and then to Client-Side Control Bypass.
 5. All the required tasks were initiated and completed
-
 
 ## 6. Challenge Overview
 
