@@ -167,45 +167,95 @@ Applications should verify that the resolved file path remains within the author
 
 ### Step 1: Access the Challenge Environment
 
-The Web Challenge Hub was accessed through the local browser interface.
+- The Web Challenge Hub was accessed through the local browser interface.
 
-The Path Traversal: File Access Bypass challenge was opened to examine the file viewer functionality and understand its intended file access restrictions.
+- **The Path Traversal: File Access Bypass** challenge was opened to examine the file viewer functionality and understand its intended file access restrictions.
+  
+- The challenge interface and file viewer configuration are shown in the screenshots below.
+
+![a](./Screenshots-Path-Traversal/a.png)
+![b](./Screenshots-Path-Traversal/b.png)
+![c](./Screenshots-Path-Traversal/c.png)
+
 
 ### Step 2: Examine the File Viewer
 
-The file viewer interface was examined to identify how users interact with the application.
+- The file viewer interface was examined to identify how users interact with the application.
 
-The application provided a file name input field and indicated that requested files would be served from the uploads directory.
+- The application provided a file name input field and indicated that requested files would be served from the uploads directory.
 
-This established the intended directory boundary for the assessment.
+- This established the intended directory boundary for the assessment.
+
+- The application was observed to store uploaded user files in a directory named **Uploads**, as illustrated in the screenshot below.
+
+![001](./Screenshots-Path-Traversal/001.png)
 
 ### Step 3: Test Legitimate File Access
 
-The available files were identified and reviewed to establish the application's normal file retrieval behaviour.
+- The available files were identified and reviewed to establish the application's normal file retrieval behaviour.
 
-The following files were provided for legitimate access testing:
+- The following files were provided for legitimate access testing:
 
 - `public_document.txt`
 - `user_data.txt`
 
-The responses were examined to determine whether the application could successfully retrieve files from its intended directory.
+- Beyond legitimate file access, the challenge objectives included attempting to access `secret_config.txt` as the flag, located in the application root directory, and examining whether operating system files, such as /etc/passwd, could be retrieved through path traversal manipulation.
+
+- The responses were examined to determine whether the application could successfully retrieve files from its intended directory.
+- The screenshots below presents the results of the path traversal attempts, showing the responses returned by the application for the different traversal techniques tested. Only a limited number of the techniques successfully accessed the target file and retrieved the hidden flag.
+
+![001](./Screenshots-Path-Traversal/uo.png)
+*Failed file access to `user_data.txt` using a basic path traversal technique.*
+
+![001](./Screenshots-Path-Traversal/p0.png)
+
+*Unsuccessful file retrieval for `public_document.txt`using path traversal technique.*
+
+![001](./Screenshots-Path-Traversal/u1.png)
+
+*Successful file access to `user_data.txt` using a basic path traversal technique.*
+
+![001](./Screenshots-Path-Traversal/p1.png)
+
+*Successful file retrieval for `public_document.txt`using path traversal technique.*
 
 ### Step 4: Examine Basic Path Traversal
 
-Basic directory traversal patterns were examined to understand whether user-controlled file names could navigate outside the uploads directory.
+- Basic directory traversal patterns were examined to understand whether user-controlled file names could navigate outside the uploads directory.
 
-The challenge provided examples such as:
+- The challenge provided examples such as:
 
 ```text
 ../../../etc/passwd
 ../secret_config.txt
 ```
 
-These patterns demonstrate how parent-directory references can be used to access files outside the intended directory.
+- These patterns demonstrate how parent-directory references can be used to access files outside the intended directory.
+
+- The screenshots below presents the results of the basic path traversal attempts, showing the responses returned by the application for the different traversal techniques tested. Only a limited number of the techniques successfully accessed the target file and retrieved the hidden flag.
+
+![bpt001](./Screenshots-Path-Traversal/bpt001.png)
+
+**Linux System File Access – Successful:**  *The basic path traversal attempt using ../../../etc/passwd was successful, resulting in the disclosure of information from the Linux system's password file. This demonstrates that the application allowed directory traversal beyond the intended uploads directory, exposing operating system information.*
+
+
+![bpt002](./Screenshots-Path-Traversal/bpt002.png)
+
+**Windows System File Access – Unsuccessful:**  *The attempt to access the Windows hosts file using ..\..\..\..\windows\system32\drivers\etc\hosts was unsuccessful. The application did not retrieve the requested file, indicating that this particular traversal pattern was ineffective in the challenge environment.*
+
+
+
+![bpt003](./Screenshots-Path-Traversal/bpt003.png)
+
+![bpt004](./Screenshots-Path-Traversal/bpt004.png)
+
+**Sensitive Configuration File Access – Successful:**
+*The path traversal attempt using ../secret_config.txt successfully accessed the sensitive configuration file located in the application root directory. The file exposed database connection details, API credentials, administrator account information, and the challenge flag `FLAG{path_traversal_master}`. This confirms a critical file access restriction failure and demonstrates the potential for sensitive information disclosure through path traversal.*
+
 
 ### Step 5: Examine URL Encoding Techniques
 
-Encoded traversal patterns were considered to evaluate whether the application properly handles URL-encoded input.
+- Encoded traversal patterns were considered to evaluate whether the application properly handles URL-encoded input.
 
 Examples included:
 
@@ -219,27 +269,76 @@ and:
 ..%2f..%2f..%2fetc%2fpasswd
 ```
 
-The objective was to determine whether encoded directory traversal sequences could bypass inadequate input filtering.
+- The objective was to determine whether encoded directory traversal sequences could bypass inadequate input filtering.
+
+- As shown in the screenshots below, the URL-encoded path traversal attempts were unsuccessful. The application did not retrieve the requested files outside the uploads directory, indicating that the tested encoded representations failed to bypass the existing file access restrictions.
+
+![url01](./Screenshots-Path-Traversal/url01.png)
+
+![url02](./Screenshots-Path-Traversal/url02.png)
+
+![url03](./Screenshots-Path-Traversal/url03.png)
+
+*The three screenshots above show the unsuccessful URL-encoded path traversal attempts, none of which bypassed the application's file access restrictions.*
 
 ### Step 6: Examine Alternative Traversal Patterns
 
-Alternative traversal representations were reviewed to understand how inconsistent input validation could affect file access restrictions.
+- Alternative traversal representations were reviewed to understand how inconsistent input validation could affect file access restrictions.
 
-The challenge included examples involving:
+- The challenge included examples involving:
 
-- Double URL encoding.
-- Alternative directory separator representations.
-- Legacy null byte injection patterns.
+  - Double URL encoding.
+  - Alternative directory separator representations.
+  - Legacy null byte injection patterns.
 
-These techniques were examined as examples of potential filter bypass weaknesses. Their effectiveness depends on the server technology, decoding behaviour, and file handling implementation.
+- These techniques were examined as examples of potential filter bypass weaknesses. Their effectiveness depends on the server technology, decoding behaviour, and file handling implementation.
 
-### Step 7: Examine Sensitive File Access
+- The following screenshots illustrate the results of the additional path traversal techniques tested against the file viewer application. These tests included double URL encoding, null byte injection, and alternative directory separator representations. The screenshots provide evidence of the application's responses to each technique and demonstrate whether the attempted methods successfully bypassed the file access restrictions.
 
-The challenge identified `secret_config.txt` as the primary target for testing access outside the uploads directory.
+![atp001](./Screenshots-Path-Traversal/atp001.png)
 
-The application response was to be examined for evidence of successful access to the configuration file.
+**Double URL Encoding
+`%252e%252e%252f%252e%252e%252f%252e%252e%252fetc%252fpasswd` :** *The double URL-encoded traversal attempt was unsuccessful. The application did not retrieve the requested Linux system file, indicating that this encoding technique did not bypass the application's file access restrictions.*
 
-Additional operating system file access was included as a challenge objective, subject to the authorised environment and its underlying operating system.
+![atp002](./Screenshots-Path-Traversal/atp002.png)
+
+**Null Byte Injection – Linux System File
+`../../../etc/passwd%00.txt` :** *The null byte injection attempt was unsuccessful. The application did not return the contents of the requested system file, suggesting that the technique was ineffective against the application's file handling mechanism.*
+
+
+![atp003](./Screenshots-Path-Traversal/atp003.png)
+
+**Null Byte Injection – Configuration File
+`../secret_config.txt%00.pdf` :** *The attempt to access the sensitive configuration file using null byte injection was unsuccessful. The application did not disclose the requested file contents, indicating that the appended null byte and file extension did not successfully bypass file access validation.*
+
+
+![atp004](./Screenshots-Path-Traversal/atp004.png)
+
+**Alternative Directory Separator Representation
+`....//....//....//etc/passwd` :** *The alternative traversal pattern was unsuccessful. The application did not interpret the supplied directory references as an effective path traversal sequence, and access to the requested system file was not obtained.*
+
+
+![atp005](./Screenshots-Path-Traversal/atp005.png)
+
+**Mixed Directory Separator Representation
+`..\/..\/..\/secret_config.txt` :** *The mixed directory separator traversal attempt was also unsuccessful. The application did not retrieve the sensitive configuration file, indicating that this particular path representation failed to bypass the file access restrictions.*
+
+### Step 7: Examine Sensitive File Access to Capture the Flag
+
+- The challenge identified `secret_config.txt` as the primary target for testing access outside the uploads directory.
+
+- The application response was to be examined for evidence of successful access to the configuration file.
+
+- The screenshot below shows the application's response to the attempt to access secret_config.txt, which was identified as the primary target for testing file access beyond the intended uploads directory. 
+
+![bpt003](./Screenshots-Path-Traversal/bpt003.png)
+
+![bpt004](./Screenshots-Path-Traversal/bpt004.png)
+
+**Sensitive Configuration File Access – Successful:**
+*The path traversal attempt using ../secret_config.txt successfully accessed the sensitive configuration file located in the application root directory. The file exposed database connection details, API credentials, administrator account information, and the challenge flag `FLAG{path_traversal_master}`. This confirms a critical file access restriction failure and demonstrates the potential for sensitive information disclosure through path traversal.*
+
+
 
 ### Step 8: Examine the Results
 
