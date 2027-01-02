@@ -468,7 +468,34 @@ The following lessons were identified through the challenge:
 - Least-privilege permissions reduce the potential impact of file access vulnerabilities.
 - Security assessments should evaluate both normal file access and attempts to bypass directory restrictions.
 
-## 14. Conclusion
+## 14. Troubleshooting
+When commands failed or services did not respond:
+
+1. Confirm correct environment
+
+```bash
+echo $SHELL
+#expected outcome
+training-shell
+```
+
+2. If incorrect
+
+```bash
+cd ~/lab
+./start_script.sh
+```
+
+3. Confirm lab status
+
+```bash
+running
+```
+
+4.  Ensure Kali VM is active
+5. Restart session if necessary.
+
+## 15. Conclusion
 
 The Path Traversal: File Access Bypass challenge demonstrates how improper file path handling can compromise the confidentiality of web application resources.
 
@@ -478,6 +505,6 @@ The assessment highlights the importance of strict server-side input validation,
 
 Path traversal testing is an important component of web application security assessments because unauthorised file access can expose sensitive application information and potentially support further compromise.
 
-## 15. Key Takeaway
+## 16. Key Takeaway
 
 A file viewer should never assume that a user-supplied file name is safe simply because it is expected to reference a file within an authorised directory. Every requested path must be validated and restricted to its intended location on the server.

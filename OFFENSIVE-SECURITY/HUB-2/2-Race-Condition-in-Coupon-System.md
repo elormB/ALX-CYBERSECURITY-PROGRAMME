@@ -359,8 +359,34 @@ The following lessons were identified through the challenge:
 
 8. Security testing should consider concurrent execution, not only individual request behaviour.
 
+## 14. Troubleshooting
+When commands failed or services did not respond:
 
-## 14. Conclusion
+1. Confirm correct environment
+
+```bash
+echo $SHELL
+#expected outcome
+training-shell
+```
+
+2. If incorrect
+
+```bash
+cd ~/lab
+./start_script.sh
+```
+
+3. Confirm lab status
+
+```bash
+running
+```
+
+4.  Ensure Kali VM is active
+5. Restart session if necessary.
+
+## 15. Conclusion
 
 1. The RACE1 challenge demonstrates how race conditions can compromise the integrity of web application transactions.
 
@@ -370,6 +396,6 @@ The following lessons were identified through the challenge:
 
 4. Race condition testing should form part of web application security assessments, particularly for systems that process financial transactions, account credits, promotional benefits, and other operations involving shared resources.
 
-## 15. Key Takeaway
+## 16. Key Takeaway
 
 A security control is not reliable simply because it works when requests are processed individually. It must also remain effective when multiple requests attempt to access or modify the same resource concurrently.
