@@ -133,9 +133,9 @@ The following tools and technologies are explored through practical exercises an
 
 ## 6. Lab Setup and Deployment
 
-This repository includes a lab deployment script that can be used to initialize the cybersecurity training environment and practise selected exercises documented in this portfolio.
+- This repository includes a lab deployment script that can be used to initialize the cybersecurity training environment and practise selected exercises documented in this portfolio.
 
-Visitors can download the deployment script, configure the required environment, and launch the lab to follow along with the practical exercises.
+- Visitors can download the deployment script, configure the required environment, and launch the lab to follow along with the practical exercises.
 
 ### Getting Started
 
@@ -153,9 +153,9 @@ cd ALX-CYBERSECURITY-PROGRAMME
 
 **3. Download the deployment script**
 
-The lab deployment script can be downloaded from the repository.
+- The lab deployment script can be downloaded from the repository.
 
-[Download Lab Deployment Script](INSERT-DIRECT-SCRIPT-LINK-HERE)
+- [Download Lab Deployment Script](https://alx-12week-cyber-free-download-scripts.s3.amazonaws.com/start-script.sh)
 
 **4. Make the script executable**
 
